@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESI Refresher Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, credible; a capstone handout you can read on a phone in the ED hallway.
+   IDEA: the printed trifold opened up, with the ESI pocket card made live.
+   PICTURE: an interactive ESI v5 walk-through as the centerpiece, with the level legend.
+   COLOUR and TYPE: Saint Martin's crimson + navy on warm paper, from the trifold; Lora headings, Karla body.
+   LAYOUT: crimson hero band, sticky section links, single readable column with two-up blocks on wide screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--paper:light-dark(#f1eee9,#1b1e22);--card:light-dark(#ffffff,#22262b);
+--ink:light-dark(#1d2430,#e9ebee);--soft:light-dark(#4b5463,#aeb5bf);--line:light-dark(#ddd7cf,#353a41);
+--red:light-dark(#a8182c,#e2566a);--redfield:#a8182c;--navy:light-dark(#1f3a5f,#8fb0dc);--navyfield:#1f3a5f;
+--l1:#a8182c;--l2:#d2561c;--l3:#1f3a5f;--l4:#3b6fa8;--l5:#5b8a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--red)}
+h2::after{content:"";display:block;width:44px;height:3px;background:var(--red);margin-top:12px}
+h3{font-size:20px;color:var(--navy);margin-top:28px}
+p{margin:12px 0}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(36px,5vw,64px) max(5vw,18px)}
+.paper{background:var(--paper)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* hero */
+.hero{background:var(--redfield);color:#fff}
+.school{font-weight:700;font-size:15px;line-height:1.3;opacity:.95}
+.hero h1{font-size:clamp(40px,7vw,64px);margin-top:28px}
+.tag{font-family:Lora,serif;font-style:italic;font-size:22px;margin:10px 0 0;opacity:.95}
+.herostat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.35)}
+.big{font-family:Lora,serif;font-weight:700;font-size:clamp(52px,10vw,80px);line-height:1}
+.herostat p{margin:0;max-width:34ch}
+.by{margin-top:26px;font-size:15px;opacity:.9}
+@media(max-width:520px){.herostat{grid-template-columns:1fr}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,12px);max-width:1140px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:12px 12px;border-radius:8px;min-height:44px}
+nav a:hover,nav a:focus-visible{background:var(--paper);color:var(--red);outline:none}
+
+/* grid helpers */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.cards{display:grid;gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card b{display:block;font-family:Lora,serif;color:var(--red);font-size:18px}
+.card p{margin:4px 0 0;color:var(--soft)}
+ul.dots{padding-left:20px;margin:10px 0}ul.dots li{margin:6px 0}ul.dots li::marker{color:var(--red)}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:20px 0 8px}
+.stat{background:var(--paper);border-radius:12px;padding:16px}
+.band.paper .stat{background:var(--card)}
+.stat .n{font-family:Lora,serif;font-weight:700;font-size:clamp(32px,6vw,44px);color:var(--red);line-height:1}
+.stat span{display:block;font-size:15px;color:var(--soft);margin-top:6px}
+
+/* ESI tool */
+.tool{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;min-height:28px}
+.trail span{font-size:13px;font-weight:700;background:var(--paper);border-radius:99px;padding:4px 10px;color:var(--soft)}
+.step .k{flex:none;font:700 17px Karla,sans-serif;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navyfield);color:#fff;font-weight:700;margin-right:10px}
+.q{font-family:Lora,serif;font-size:clamp(21px,3vw,26px);font-weight:700;display:flex;align-items:flex-start;line-height:1.25}
+.hint{color:var(--soft);margin:10px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+button.pri{background:var(--navyfield);border-color:var(--navyfield);color:#fff}
+button:hover{filter:brightness(1.1)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.result{display:flex;gap:18px;align-items:center}
+.badge{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;color:#fff;font-family:Lora,serif;font-weight:700;font-size:44px}
+.result h3{margin:0;font-size:24px}
+.result p{margin:6px 0 0;color:var(--soft)}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--navy);font-size:14px}
+.spo2{margin-top:10px;font-weight:700;color:var(--red)}
+.legend{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.legend li{display:flex;gap:12px;align-items:center}
+.dot{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+
+
+.link{border:0;background:none;padding:10px 0;min-height:44px;color:var(--navy);font-weight:700;text-decoration:underline;margin-top:8px}
+.btnlink{display:inline-flex;align-items:center;font-weight:700;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--navy);color:var(--navy);text-decoration:none}
+.btnlink.pri{background:var(--navyfield);border-color:var(--navyfield);color:#fff}
+.explain{background:var(--paper);border-radius:12px;padding:12px 16px;margin-top:16px}
+.explain p{margin:4px 0 0;color:var(--soft)}
+.practice{max-width:720px}
+.pmeta{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--soft)}
+.pbar{height:6px;background:var(--paper);border-radius:99px;margin:10px 0 16px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--red);transition:width .4s}
+.ptext{font-size:19px;font-weight:600;margin:0 0 10px}
+.lvbtns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.lvbtns button{--c:var(--navy);border-color:var(--c);color:var(--c);font-size:22px;padding:10px 0;font-family:Lora,serif}
+.lvbtns button:disabled{opacity:.45;cursor:default}
+.lvbtns button.right{opacity:1;background:var(--c);color:#fff}
+.lvbtns button.wrong{opacity:1;outline:3px solid var(--red);outline-offset:2px}
+.fb{border-radius:12px;padding:12px 16px;margin-top:16px;border-left:5px solid}
+.fb.ok{border-color:#5b8a5a;background:light-dark(#eef5ec,#1f2a1f)}.fb.no{border-color:var(--red);background:light-dark(#fbeeee,#2e1d20)}
+.fb p{margin:4px 0 0}
+.donebox{text-align:center;padding:10px 0}.donebox .btns{justify-content:center}
+.big2{font-family:Lora,serif;font-weight:700;font-size:64px;color:var(--red);line-height:1}
+/* intervention */
+.comp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:18px}
+.ic{width:44px;height:44px;border-radius:10px;background:var(--redfield);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.comp b{color:var(--red)}.comp p{margin:2px 0 0;color:var(--soft)}
+.result-box{background:var(--navyfield);color:#fff;border-radius:16px;padding:24px;margin-top:28px}
+.result-box .n{font-family:Lora,serif;font-weight:700;font-size:clamp(38px,7vw,54px);line-height:1}
+.result-box p{margin:10px 0 0;opacity:.92}
+
+/* implementation */
+ol.steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;margin:14px 0}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navyfield);color:#fff;font-weight:700}
+.outline{border:2px solid var(--navy);border-radius:14px;padding:4px 20px 12px;margin-top:22px}
+.outline h3{margin-top:16px}
+
+/* references */
+.refs{padding:0;margin:18px 0 0;list-style:none}
+.refs li{padding-left:2em;text-indent:-2em;margin:0 0 14px;font-size:16px}
+.refs a{overflow-wrap:anywhere}
+.copy{margin-top:8px}
+footer{background:var(--navyfield);color:#fff;padding:32px max(5vw,18px);font-size:15px}
+footer b{font-family:Lora,serif;font-size:19px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="school">Saint Martin's University<br>Department of Nursing</div>
+  <h1>ESI Refresher Training</h1>
+  <p class="tag">A path to more accurate triage</p>
+  <div class="herostat">
+   <div class="big">58.7%</div>
+   <p>Without triage refresher training, accuracy can be as low as 58.7% to 59.2%. Refresher training can improve RN triage accuracy by 20%.</p>
+  </div>
+  <div class="by">Keana Affonso, BSN Student 2026 · NUR499 Capstone Project</div>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#why">Why refresh</a><a href="#algorithm">ESI algorithm</a><a href="#practice">Practice cases</a><a href="#problem">The problem</a><a href="#intervention">Intervention</a><a href="#implementation">Implementation</a><a href="#references">References</a>
+</div></nav>
+
+<section class="band" id="why"><div class="wrap two">
+ <div>
+  <h2>Why Refresher Training?</h2>
+  <p>Most EDs provide one-time initial ESI training at hire, with no standardized refresher process. Skills drift, and accuracy suffers.</p>
+  <p>A structured, repeatable ESI refresher keeps triage nurses sharp, so the sickest patients are seen first.</p>
+ </div>
+ <div>
+  <h3 style="margin-top:0">Who benefits</h3>
+  <div class="cards">
+   <div class="card"><b>Triage RNs</b><p>Repeatable, self-paced practice that keeps ESI skills current</p></div>
+   <div class="card"><b>Patients</b><p>Fewer delays in care for high-acuity patients</p></div>
+   <div class="card"><b>The ED</b><p>Better patient flow and resource allocation</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band paper" id="algorithm"><div class="wrap">
+ <h2>The ESI Triage Algorithm</h2>
+ <p>The Emergency Severity Index sorts ED patients into five levels by acuity and expected resources. Step through Version 5 below.</p>
+ <div class="two" style="margin-top:22px">
+  <div class="tool" aria-live="polite">
+   <div class="trail" id="trail"></div>
+   <div id="stage"></div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">ESI levels</h3>
+   <ul class="legend">
+    <li><span class="dot" style="background:var(--l1)">1</span>Immediate, lifesaving intervention</li>
+    <li><span class="dot" style="background:var(--l2)">2</span>High risk, confused, or severe pain</li>
+    <li><span class="dot" style="background:var(--l3)">3</span>Many resources needed</li>
+    <li><span class="dot" style="background:var(--l4)">4</span>One resource needed</li>
+    <li><span class="dot" style="background:var(--l5)">5</span>No resources needed</li>
+   </ul>
+   <h3>Decision point D: high-risk vital signs</h3>
+   <table>
+    <thead><tr><th>Age</th><th>HR</th><th>RR</th></tr></thead>
+    <tbody id="vitals"></tbody>
+   </table>
+   <div class="spo2">SpO<sub>2</sub> &lt; 92%</div>
+  </div>
+ </div>
+ <p class="note">Educational summary for this capstone project. Follow the ESI Implementation Handbook and your facility's triage policy in practice.</p>
+</div></section>
+
+<section class="band" id="practice"><div class="wrap">
+ <h2>Practice Cases</h2>
+ <p>Test your triage skills. Read each patient, pick an ESI level, and see how you did.</p>
+ <div class="tool practice" id="pcase"></div>
+ <p class="note">Practice cases are simplified examples for learning. Real triage uses full assessment and facility policy.</p>
+</div></section>
+
+<section class="band paper" id="problem"><div class="wrap two">
+ <div>
+  <h2>The Problem</h2>
+  <div class="stats">
+   <div class="stat"><div class="n">27.6%</div><span>of ED patients under-triaged</span></div>
+   <div class="stat"><div class="n">13.2%</div><span>of ED patients over-triaged</span></div>
+  </div>
+  <ul class="dots">
+   <li>Inaccurate triage leads to delayed care and resource misallocation</li>
+  </ul>
+ </div>
+ <div>
+  <h3 style="margin-top:0">Population</h3>
+  <p>ED registered nurses (RNs) who have completed standard initial Emergency Severity Index (ESI) training</p>
+  <h3>Significance</h3>
+  <ul class="dots">
+   <li>ESI determines how quickly patients are seen based on acuity</li>
+   <li>Standardized, 5-level tool widely adopted across EDs</li>
+   <li>Most EDs provide a one-time initial training at hire, with no standardized refresher process</li>
+   <li>Without triage refresher training, accuracy of 58.7% to 59.2%</li>
+   <li>RN triage accuracy rate can improve by 20% after refresher training</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="intervention"><div class="wrap two">
+ <div>
+  <h2>The Intervention</h2>
+  <p><strong>Structured ESI refresher/competency training</strong></p>
+  <div id="comps"></div>
+ </div>
+ <div style="align-self:end">
+  <div class="result-box">
+   <div class="n">20%</div>
+   <p>Improvement in RN triage accuracy rate after refresher training</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band paper" id="implementation"><div class="wrap two">
+ <div>
+  <h2>Implementation</h2>
+  <ol class="steps">
+   <li><span>Present proposal to the Unit-Based Council for staff buy-in and feedback</span></li>
+   <li><span>Collaborate with nursing education to formalize training as policy</span></li>
+   <li><span>Educate providers and charge nurses on program purpose and benefits</span></li>
+   <li><span>Pilot with a smaller subset of ED triage RNs first</span></li>
+   <li><span>Annual two-to-four-hour triage training</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="outline">
+   <h3>Outcomes</h3>
+   <ul class="dots">
+    <li>Triage accuracy (RN-assigned ESI vs. algorithm-derived level) pre- and post-training</li>
+    <li>RN pre- and post-competency testing</li>
+    <li>Improved accuracy within two months post-training</li>
+   </ul>
+  </div>
+  <h3>Implications</h3>
+  <ul class="dots">
+   <li>May close the accuracy gap left by one-time training</li>
+   <li>Fewer delays in care for high-acuity patients</li>
+   <li>Better resource allocation in the ED</li>
+   <li>Supports making competency training standard policy</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="references"><div class="wrap">
+ <h2>References</h2>
+ <ul class="refs" id="refs">
+  <li>Bednarek-Chałuda, M., Żądło, A., Antosz, N., &amp; Clutter, P. (2024). Polish perspective: The influence of national Emergency Severity Index training on triage practitioners’ knowledge. <i>Journal of Emergency Nursing, 50</i>(3), 413–424. <a href="https://pubmed.ncbi.nlm.nih.gov/38349291/">https://pubmed.ncbi.nlm.nih.gov/38349291/</a></li>
+  <li>Butler, K., Anderson, N., &amp; Jull, A. (2023). Evaluating the effects of triage education on triage accuracy within the emergency department: An integrative review. <i>International Emergency Nursing, 70</i>, Article 101322. <a href="https://doi.org/10.1016/j.ienj.2023.101322">https://doi.org/10.1016/j.ienj.2023.101322</a></li>
+  <li>Faheim, S. S., Ahmed, S. S., Aly, E. F. A. M., &amp; Hegazy, S. M. A. (2019). Effect of triage education on nurses’ performance in diverse emergency departments. <i>Evidence Based Nursing Research, 1</i>(2), 53–63. <a href="https://doi.org/10.47104/ebnrojs3.v1i2.45">https://doi.org/10.47104/ebnrojs3.v1i2.45</a></li>
+  <li>Hoffman, S. (2021). <i>Effect of Emergency Severity Index (ESI) annual competency assessment on mistriage rates</i> [Doctoral project, South Dakota State University]. Open PRAIRIE. <a href="https://openprairie.sdstate.edu/con_dnp/151">https://openprairie.sdstate.edu/con_dnp/151</a></li>
+  <li>Mistry, B., Stewart De Ramirez, S., Kelen, G., Schmitz, P. S. K., Balhara, K. S., Levin, S., Martinez, D., Psoter, K., Anton, X., &amp; Hinson, J. S. (2018). Accuracy and reliability of emergency department triage using the Emergency Severity Index: An international multicenter assessment. <i>Annals of Emergency Medicine, 71</i>(5), 581–587.e3. <a href="https://doi.org/10.1016/j.annemergmed.2017.09.036">https://doi.org/10.1016/j.annemergmed.2017.09.036</a></li>
+  <li>Moon, S.-H., &amp; Cho, I.-Y. (2022). The effect of competency-based triage education application on emergency nurses’ triage competency and performance. <i>Healthcare, 10</i>(4), Article 596. <a href="https://doi.org/10.3390/healthcare10040596">https://doi.org/10.3390/healthcare10040596</a></li>
+  <li>Pontisidis, G., Bellali, T., Galanis, P., &amp; Polyzos, N. (2024). Effect of triage training on nurses with Emergency Severity Index and Australian Triage Scale: A quasi-experimental study. <i>AIMS Public Health, 11</i>(4), 1049–1070. <a href="https://doi.org/10.3934/publichealth.2024054">https://doi.org/10.3934/publichealth.2024054</a></li>
+  <li>Suamchaiyaphum, K., Jones, A. R., &amp; Markaki, A. (2024). Triage accuracy of emergency nurses: An evidence-based review. <i>Journal of Emergency Nursing, 50</i>(1), 44–54. <a href="https://doi.org/10.1016/j.jen.2023.10.002">https://doi.org/10.1016/j.jen.2023.10.002</a></li>
+  <li>Wallace, M. (2023). <i>Implementing an Emergency Severity Index (ESI) triage refresher training to decrease the under-triage rate in the emergency department (ED)</i> [Doctoral project, Jacksonville State University]. JSU Digital Commons. <a href="https://digitalcommons.jsu.edu/etds_nursing/117">https://digitalcommons.jsu.edu/etds_nursing/117</a></li>
+  <li>Wandl, B., Kellerer, J. D., Fuhrmann, V., Tapinova, K., Roth, D., &amp; Müller, G. (2025). Diagnostic test accuracy of the Emergency Severity Index: A systematic review and meta-analysis. <i>European Journal of Emergency Medicine, 32</i>(5), 325–334. <a href="https://doi.org/10.1097/MEJ.0000000000001262">https://doi.org/10.1097/MEJ.0000000000001262</a></li>
+  <li>Yazdannik, A., Izadi Dsatjerdi, E., &amp; Mohamadirizi, S. (2018). Utilizing mobile health method to emergency nurses’ knowledge about Emergency Severity Index triage. <i>Journal of Education and Health Promotion, 7</i>, Article 10. <a href="https://doi.org/10.4103/jehp.jehp_29_17">https://doi.org/10.4103/jehp.jehp_29_17</a></li>
+ </ul>
+ <button class="copy" id="copyRefs" type="button">Copy references</button>
+</div></section>
+
+<footer><div class="wrap">
+ <b>Keana Affonso</b><br>BSN Student 2026 · NUR499 Capstone Project<br>Saint Martin's University, Department of Nursing
+</div></footer>
+
+<script>
+{
+const vitals=[["< 1 mo","> 190","> 60"],["1 to 12 mo","> 180","> 55"],["1 to 3 y","> 140","> 40"],["3 to 5 y","> 120","> 35"],["5 to 12 y","> 120","> 30"],["> 12 y","> 100","> 20"]];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+document.getElementById("vitals").innerHTML=vitals.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+const ico={
+ sim:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+ web:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ ws:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M13.5 15.5c1-.9 2.1-1.3 3.5-1.3 2.3 0 4 1.7 4.5 4.8"/>',
+ test:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'};
+const comps=[["sim","Simulation-based scenarios","Case-based ESI triage scenarios with debriefing"],["web","Online/e-learning modules","Self-paced competency modules, repeatable"],["ws","In-person classes/workshops","Instructor-led review of the ESI algorithm and case studies"],["test","Competency testing","Standardized ESI scenario testing to verify accuracy post-training"]];
+document.getElementById("comps").innerHTML=comps.map(([i,t,d])=>`<div class="comp"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[i]}</svg></div><div><b>${t}</b><p>${d}</p></div></div>`).join("");
+
+const levels={1:["Immediate, lifesaving intervention","var(--l1)","The patient needs a lifesaving intervention right now, such as airway support, emergency medications, or hemodynamic support. Seen immediately."],2:["High risk, confused, or severe pain","var(--l2)","The patient should not wait. This includes high-risk situations, new confusion, lethargy, or disorientation, and severe pain or distress. Seen as soon as possible."],3:["Many resources needed","var(--l3)","A stable patient expected to need two or more different resources, such as labs plus imaging or IV fluids."],4:["One resource needed","var(--l4)","A stable patient expected to need one resource, such as an X-ray or simple sutures."],5:["No resources needed","var(--l5)","A stable patient expected to need no resources beyond an exam, such as a prescription refill or a minor rash."]};
+const Q={
+ A:{q:"Requires immediate lifesaving intervention?",h:"Intubated, apneic, pulseless, unresponsive",opts:[["Yes",{lvl:1}],["No","B"]]},
+ B:{q:"High-risk situation? Confused, lethargic, or disoriented? Severe pain or distress?",h:"",opts:[["Yes",{lvl:2}],["No","C"]]},
+ C:{q:"How many different resources are needed?",h:"Resources include labs, imaging, IV fluids or medications, specialty consults, and simple or complex procedures.",opts:[["None",{lvl:5}],["One",{lvl:4}],["Many","D"]]},
+ D:{q:"High-risk vital signs?",h:"Compare HR and RR to the age table, and check for SpO₂ < 92%.",opts:[["Yes",{lvl:2,consider:true}],["No",{lvl:3}]]}
+};
+const stage=document.getElementById("stage"),trail=document.getElementById("trail");
+let path=[],hist=[];
+const trailHTML=()=>path.map(p=>`<span>${p}</span>`).join("")||'<span>Start</span>';
+function show(k){
+ const s=Q[k];
+ trail.innerHTML=trailHTML();
+ stage.innerHTML=`<div class="step"><div class="q"><span class="k">${k}</span><span>${esc(s.q)}</span></div>${s.h?`<p class="hint">${esc(s.h)}</p>`:""}<div class="btns">${s.opts.map((o,i)=>`<button type="button" class="${i===0?"pri":""}" data-i="${i}">${o[0]}</button>`).join("")}</div>${hist.length?'<button type="button" class="link" id="back">← Back a step</button>':""}</div>`;
+ stage.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>{const o=s.opts[+b.dataset.i];hist.push(k);path.push(`${k}: ${o[0]}`);typeof o[1]==="string"?show(o[1]):result(o[1])}));
+ const bk=document.getElementById("back");if(bk)bk.addEventListener("click",back);
+}
+function back(){path.pop();show(hist.pop())}
+function result(r){
+ const [label,col,desc]=levels[r.lvl];
+ trail.innerHTML=trailHTML();
+ const why=r.consider?"Danger-zone vital signs. Use your judgment to decide whether to up-triage this patient to ESI 2.":desc;
+ stage.innerHTML=`<div class="result"><div class="badge" style="background:${col}">${r.lvl}</div><div><h3>${r.consider?"Consider ESI 2":"ESI Level "+r.lvl}</h3><p>${label}</p></div></div>
+ <div class="explain"><b>What this means</b><p>${why}</p>${r.consider?`<p>If the vitals are not concerning on reassessment, the patient stays an <strong>ESI 3</strong>.</p>`:""}</div>
+ <div class="btns"><button type="button" id="rback">← Change last answer</button><a class="btnlink pri" href="#practice">Try a practice case</a></div>
+ <button type="button" class="link" id="again">Start a new patient</button>`;
+ document.getElementById("rback").addEventListener("click",back);
+ document.getElementById("again").addEventListener("click",()=>{path=[];hist=[];show("A")});
+}
+show("A");
+
+const cases=[
+ {t:"A 68-year-old is brought in after collapsing at home. EMS reports no pulse and CPR in progress.",a:1,e:"Pulseless and unresponsive: needs an immediate lifesaving intervention (decision point A)."},
+ {t:"A 55-year-old has crushing chest pain radiating to the left arm and is pale and diaphoretic. Vitals are within normal limits.",a:2,e:"Possible acute coronary syndrome is a high-risk situation. This patient should not wait (decision point B)."},
+ {t:"A 34-year-old has right lower quadrant abdominal pain and nausea. Vitals are stable. You expect labs, a CT scan, and IV fluids.",a:3,e:"Stable, not high risk, and needs many resources (labs, imaging, IV fluids). Vitals are not in the danger zone (decision points C and D)."},
+ {t:"A 2-year-old has fever, cough, and is breathing fast. HR is 165 and RR is 44. You expect labs, a chest X-ray, and IV fluids.",a:2,e:"Many resources are needed, and HR > 140 and RR > 40 are danger-zone vitals for ages 1 to 3 years, so consider up-triaging to ESI 2 (decision point D)."},
+ {t:"A 25-year-old twisted their ankle playing basketball. They can bear some weight, and vitals are normal. You expect an X-ray only.",a:4,e:"Stable and needs one resource: an X-ray (decision point C)."},
+ {t:"A 40-year-old has a mild itchy rash on their forearm after gardening. Vitals are normal. They need an exam and a prescription.",a:5,e:"An exam and a prescription are not ESI resources, so no resources are needed (decision point C)."}
+];
+const pc=document.getElementById("pcase");
+let ci=0,score=0;
+function caseView(){
+ const c=cases[ci];
+ pc.innerHTML=`<div class="pmeta"><span>Case ${ci+1} of ${cases.length}</span><span>Score: ${score}</span></div>
+ <div class="pbar"><i style="width:${ci/cases.length*100}%"></i></div>
+ <p class="ptext">${c.t}</p><p class="hint" style="margin-top:0">What ESI level would you assign?</p>
+ <div class="lvbtns">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" style="--c:${levels[n][1]}">${n}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
+ pc.querySelectorAll(".lvbtns button").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.n)));
+}
+function answer(n){
+ const c=cases[ci],ok=n===c.a; if(ok)score++;
+ pc.querySelectorAll(".lvbtns button").forEach(b=>{b.disabled=true;const v=+b.dataset.n;if(v===c.a)b.classList.add("right");else if(v===n)b.classList.add("wrong")});
+ document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct!":"Not quite. The answer is ESI "+c.a+"."}</b><p>${c.e}</p></div>
+ <div class="btns"><button type="button" class="pri" id="next">${ci<cases.length-1?"Next case →":"See my score"}</button></div>`;
+ pc.querySelector(".pmeta span:last-child").textContent="Score: "+score;
+ document.getElementById("next").addEventListener("click",()=>{ci++;ci<cases.length?caseView():done()});
+}
+function done(){
+ const pct=Math.round(score/cases.length*100);
+ pc.innerHTML=`<div class="pbar"><i style="width:100%"></i></div><div class="donebox"><div class="big2">${score}/${cases.length}</div><p><strong>${pct}% triage accuracy.</strong> ${pct>=80?"Nice work! Repeated practice like this is what keeps ESI skills sharp.":"Without refresher training, accuracy can be as low as 58.7% to 59.2%. Practice like this is how refresher training helps."}</p>
+ <div class="btns"><button type="button" class="pri" id="redo">Try the cases again</button><a class="btnlink" href="#algorithm">Review the algorithm</a></div></div>`;
+ document.getElementById("redo").addEventListener("click",()=>{ci=0;score=0;caseView()});
+}
+caseView();
+
+const cb=document.getElementById("copyRefs");
+cb.addEventListener("click",async()=>{
+ const t=[...document.querySelectorAll("#refs li")].map(li=>li.textContent.trim()).join("\n\n");
+ try{await navigator.clipboard.writeText(t);cb.textContent="Copied"}catch(e){cb.textContent="Copy not allowed here"}
+ setTimeout(()=>cb.textContent="Copy references",2000);
+});
+}
+</script>
+</body>
+</html>
